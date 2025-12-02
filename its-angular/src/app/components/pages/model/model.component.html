@@ -1,0 +1,26 @@
+<app-navbar></app-navbar>
+
+<div class="hero_section">
+  <div class="hero_text">
+    <h1>Scegli il modello adatto a te</h1>
+  </div>
+</div>
+
+<!-- Campo filtro -->
+<input
+  type="text"
+  [(ngModel)]="filterText"
+  placeholder="Cerca per nome o stile..."
+  class="filter-input"
+/>
+
+<!-- Card dinamiche -->
+<div class="cards">
+  <div *ngFor="let cut of filteredCuts" class="card">
+    <img [src]="cut.image" alt="{{ cut.name }}" />
+    <h3>{{ cut.name }}</h3>
+    <p>Stile: {{ cut.style }}</p>
+    <button class="choose-btn">Scegli questo taglio</button>
+  </div>
+</div>
+<app-footer></app-footer>

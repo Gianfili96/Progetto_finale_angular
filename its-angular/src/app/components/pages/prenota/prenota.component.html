@@ -1,0 +1,149 @@
+<app-navbar></app-navbar>
+
+<div class="hero_section"></div>
+
+<div class="prenota-container">
+  <div class="form-header">
+    <h1>Prenota il tuo Appuntamento</h1>
+    <p>Compila il form per richiedere un appuntamento nel nostro barbershop</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #appointmentForm="ngForm" class="appointment-form">
+    <!-- Informazioni Personali -->
+    <div class="form-section">
+      <h2>Informazioni Personali</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome *</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            [(ngModel)]="appointment.nome"
+            required
+            placeholder="Il tuo nome"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="cognome">Cognome *</label>
+          <input
+            type="text"
+            id="cognome"
+            name="cognome"
+            [(ngModel)]="appointment.cognome"
+            required
+            placeholder="Il tuo cognome"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefono">Telefono *</label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            [(ngModel)]="appointment.telefono"
+            required
+            placeholder="+39 333 1234567"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="appointment.email"
+            required
+            placeholder="tuoemail@example.com"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Dettagli Appuntamento -->
+    <div class="form-section">
+      <h2>Dettagli Appuntamento</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="data">Data *</label>
+          <input
+            type="date"
+            id="data"
+            name="data"
+            [(ngModel)]="appointment.data"
+            [min]="minDate"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="ora">Orario *</label>
+          <select id="ora" name="ora" [(ngModel)]="appointment.ora" required>
+            <option value="">Seleziona un orario</option>
+            <option *ngFor="let orario of orari" [value]="orario">
+              {{ orario }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="servizio">Servizio *</label>
+        <select id="servizio" name="servizio" [(ngModel)]="appointment.servizio" required>
+          <option value="">Seleziona un servizio</option>
+          <option *ngFor="let servizio of servizi" [value]="servizio.id">
+            {{ servizio.nome }} - {{ servizio.durata }} ({{ servizio.prezzo }})
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="barbiere">Barbiere</label>
+        <select id="barbiere" name="barbiere" [(ngModel)]="appointment.barbiere" required>
+          <option value="">Seleziona un barbiere</option>
+          <option *ngFor="let barbiere of barbieri" [value]="barbiere.id">
+            {{ barbiere.nome }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="note">Note Aggiuntive</label>
+        <textarea
+          id="note"
+          name="note"
+          [(ngModel)]="appointment.note"
+          rows="4"
+          placeholder="Eventuali richieste o preferenze..."
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Riepilogo -->
+    <div class="form-section summary" *ngIf="appointment.servizio">
+      <h2>Riepilogo</h2>
+      <div class="summary-content">
+        <p><strong>Servizio:</strong> {{ getServizioInfo(appointment.servizio)?.nome }}</p>
+        <p><strong>Durata:</strong> {{ getServizioInfo(appointment.servizio)?.durata }}</p>
+        <p><strong>Prezzo:</strong> {{ getServizioInfo(appointment.servizio)?.prezzo }}</p>
+      </div>
+    </div>
+
+    <!-- Pulsanti -->
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancella</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!isFormValid() || submitted">
+        {{ submitted ? 'Invio in corso...' : 'Conferma Prenotazione' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<app-footer></app-footer>
