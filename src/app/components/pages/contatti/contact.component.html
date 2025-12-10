@@ -1,0 +1,48 @@
+<app-navbar></app-navbar>
+
+<div class="hero_section">
+  <div class="hero_text">
+    <h1>Contatti</h1>
+  </div>
+</div>
+
+<div class="contact-container">
+  <h2>Contattaci ✂️</h2>
+
+  <!-- Sezione numeri telefonici -->
+  <div class="contacts">
+    <h3>Numeri telefonici</h3>
+    <p>📞 +39 091 123456</p>
+    <p>📞 +39 333 987654</p>
+  </div>
+
+  <!-- Sezione social -->
+  <div class="socials">
+    <h3>Seguici sui social</h3>
+    <p>📸 Instagram: <a href="https://instagram.com/barbershop" target="_blank">@barbershop</a></p>
+    <p>
+      📘 Facebook: <a href="https://facebook.com/barbershop" target="_blank">Barbershop Palermo</a>
+    </p>
+    <p>🐦 Twitter: <a href="https://twitter.com/barbershop" target="_blank">@barbershop</a></p>
+  </div>
+
+  <!-- Form di contatto -->
+  <div class="form-section">
+    <h3>Richiedi informazioni</h3>
+    <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+      <input type="text" [(ngModel)]="name" name="name" placeholder="Il tuo nome" required />
+      <input type="email" [(ngModel)]="email" name="email" placeholder="La tua email" required />
+      <textarea
+        [(ngModel)]="message"
+        name="message"
+        rows="5"
+        placeholder="Scrivi il tuo messaggio..."
+        required
+      >
+      </textarea>
+      <button type="submit">Invia</button>
+    </form>
+  </div>
+</div>
+
+<app-footer></app-footer>
